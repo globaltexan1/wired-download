@@ -18,7 +18,7 @@
   a.btn span { display: block; font-size: 16px; font-weight: 400; color: #B4BDCD; margin-top: 4px; }
   h2 { font-size: 22px; margin: 36px 0 8px; }
   li { margin: 4px 0; }
-  code { background: #1A1F2B; padding: 2px 6px; border-radius: 6px; }
+  code { background: #1A1F2B; padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -41,10 +41,29 @@
     <li><b>TV:</b> Wired shows a code. On a signed-in phone: Settings → Account → Sign in a TV.</li>
   </ul>
 
+  <h2>Chromebook</h2>
+  <p>Chromebooks run the Android version. Installing it from the browser is often blocked, so use the Linux Terminal.</p>
+  <p><b>Once (setup):</b></p>
+  <ol>
+    <li>Settings → About ChromeOS → Developers → Linux development environment → <b>Set up</b>.</li>
+    <li>Same place → Develop Android apps → turn on <b>Enable ADB debugging</b> (the Chromebook restarts).</li>
+    <li>Open the <b>Terminal</b> app → <b>penguin</b> and run: <code>sudo apt update &amp;&amp; sudo apt install -y adb wget</code></li>
+    <li>Run <code>adb connect 100.115.92.2:5555</code>. In the popup, tick <b>Always allow from this computer</b> and press <b>Allow</b>.</li>
+  </ol>
+  <p><b>To install, and each time there's an update,</b> run these in Terminal → penguin, one at a time (copy and paste them; paste is <b>Ctrl+Shift+V</b>):</p>
+  <ol>
+    <li><code>adb connect 100.115.92.2:5555</code></li>
+    <li><code>rm -f Wired-phone.apk; wget https://github.com/globaltexan1/wired-download/releases/latest/download/Wired-phone.apk</code></li>
+    <li><code>adb install -r Wired-phone.apk</code></li>
+  </ol>
+  <p>It says <b>Success</b> when done. Don't uninstall Wired before updating, or you'll lose your sign-in and settings.</p>
+
   <h2>If something stops you</h2>
   <ul>
     <li><b>Windows "protected your PC":</b> More info → Run anyway.</li>
     <li><b>Android "install unknown apps":</b> allow it for your browser or Downloader, then Install.</li>
+    <li><b>Chromebook "No such file or directory":</b> the download step didn't work. Run it again and check it ends with <i>saved</i>.</li>
+    <li><b>Chromebook "unauthorized":</b> run the <code>adb connect</code> line again and press Allow in the popup.</li>
     <li><b>Fire TV:</b> Settings → My Fire TV → Developer options → Install unknown apps → Downloader → On.</li>
   </ul>
 </main>

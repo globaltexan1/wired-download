@@ -18,6 +18,37 @@ You need the family sign-in to use it. Ask for it if you don't have it.
 1. On the phone, open **[Wired for Android](https://github.com/globaltexan1/wired-download/releases/latest/download/Wired-phone.apk)**.
 2. Open the downloaded file. If asked, allow your browser to **install unknown apps**, then press **Install**.
 
+## Chromebook
+
+Chromebooks run the Android version. Installing it from the browser is often blocked, so use the Linux Terminal.
+
+**Once (setup):**
+
+1. *Settings → About ChromeOS → Developers → Linux development environment → Set up.*
+2. Same place → **Develop Android apps** → turn on **Enable ADB debugging** (the Chromebook restarts).
+3. Open the **Terminal** app → **penguin** and run:
+   ```
+   sudo apt update && sudo apt install -y adb wget
+   ```
+4. Run `adb connect 100.115.92.2:5555`. In the popup, tick **Always allow from this computer** and press **Allow**.
+
+**To install, and each time there's an update,** run these in Terminal → penguin, one at a time (copy and paste them; paste is **Ctrl+Shift+V**):
+
+```
+adb connect 100.115.92.2:5555
+```
+```
+rm -f Wired-phone.apk; wget https://github.com/globaltexan1/wired-download/releases/latest/download/Wired-phone.apk
+```
+```
+adb install -r Wired-phone.apk
+```
+
+It says **Success** when done. Don't uninstall Wired before updating, or you'll lose your sign-in and settings.
+
+- *"No such file or directory"*: the download step didn't work. Run it again and check it ends with *saved*.
+- *"unauthorized"*: run the `adb connect` line again and press **Allow** in the popup.
+
 ## Fire TV, Google TV, Android TV
 
 1. On the TV, install the free app **Downloader** (by AFTVnews) from the TV's app store.
